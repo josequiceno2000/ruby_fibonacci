@@ -1,4 +1,4 @@
-require_relative 'main'
+require_relative '../main'
 
 describe "#fibs" do
   it "returns an empty array for 0" do
@@ -27,5 +27,4 @@ describe "#fibs" do
     expect(result.length).to eq(12)
     expect(result.last).to eq(89)
   end
-end
 end
