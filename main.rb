@@ -20,3 +20,32 @@ def fibs_rec(num)
 
   arr
 end
+
+def merge_sort(arr)
+  # Base Case: Arrays with 0 or 1 element are already "sorted"
+  return arr if arr.length <= 1
+
+  # Divide: Find the midpoint and split the array
+  mid = arr.length / 2
+  left_half = merge_sort(arr[0...mid])
+  right_half = merge_sort(arr[mid..-1])
+
+  # Conquer: Merge the two sorted halves back together
+  merge(left_half, right_half)
+end
+
+def merge(left, right)
+  sorted = []
+
+  # While both arrays have elements, compare the front of each
+  until left.empty? || right.empty?
+    if left.first <= right.first
+      sorted << left.shift
+    else
+      sorted << right.shift
+    end
+  end
+
+  # If one array still has elements left, tack them onto the end
+  sorted + left + right
+end

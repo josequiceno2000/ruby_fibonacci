@@ -65,3 +65,35 @@ describe "#fibs_rec" do
     end
   end
 end
+
+describe "#merge_sort" do
+  it "returns an empty array when given an empty array" do
+    expect(merge_sort([])).to eq([])
+  end
+
+  it "returns a single-element array as-is" do
+    expect(merge_sort([73])).to eq([73])
+  end
+
+  it "handles an already sorted array" do
+    expect(merge_sort([1, 2, 3, 4, 5])).to eq([1, 2, 3, 4, 5])
+  end
+
+  it "handles a reverse-sorted array" do
+    expect(merge_sort([5, 4, 3, 2, 1])).to eq([1, 2, 3, 4, 5])
+  end
+
+  it "sorts a random unsorted array with duplicates" do
+    input = [3, 2, 1, 13, 8, 5, 0, 1]
+    expected = [0, 1, 1, 2, 3, 5, 8, 13]
+    expect(merge_sort(input)).to eq(expected)
+  end
+
+  it "sorts an array with negative numbers" do
+    expect(merge_sort([3, -1, 0, -5, 2])).to eq([-5, -1, 0, 2, 3])
+  end
+
+  it "correctly sorts an array of even length" do
+    expect(merge_sort([105, 79, 100, 110])).to eq([79, 100, 105, 110])
+  end
+end
