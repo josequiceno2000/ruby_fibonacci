@@ -11,7 +11,7 @@ def fibs(num)
 end
 
 def fibs_rec(num)
-  return [] if num == 0
+  return [] if num <= 0
   return [0] if num == 1
   return [0, 1] if num == 2
 
